@@ -17,13 +17,13 @@ const ArtworkTable = () => {
   const [page, setPage] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
 
-  // Persistent selection (IDs only ✅)
+ 
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
 
-  const [loading, setLoading] = useState(false); // NEW
+  const [loading, setLoading] = useState(false); 
 
   const fetchArtworks = async (page: number) => {
-    setLoading(true); // NEW
+    setLoading(true); 
     try {
       const res = await fetch(
         `https://api.artic.edu/api/v1/artworks?page=${page}`
@@ -33,7 +33,7 @@ const ArtworkTable = () => {
       setArtworks(json.data);
       setTotalRecords(json.pagination.total);
     } finally {
-      setLoading(false); // NEW
+      setLoading(false); 
     }
   };
 
@@ -41,7 +41,7 @@ const ArtworkTable = () => {
     fetchArtworks(page);
   }, [page]);
 
-  // Derive selection for current page only
+  
   const selectedRows = artworks.filter(a =>
     selectedIds.has(a.id)
   );
@@ -68,10 +68,10 @@ const ArtworkTable = () => {
   dataKey="id"
   first={(page - 1) * 12}
   selection={selectedRows}
-  selectionMode="multiple"   // ✅ FIX 1
+  selectionMode="multiple"   
   onRowSelect={onRowSelect}
   onRowUnselect={onRowUnselect}
-  onPage={(e) => setPage((e.page ?? 0) + 1)} // ✅ FIX 2
+  onPage={(e) => setPage((e.page ?? 0) + 1)} 
   showSelectAll={false}
   loading={loading}
     >
